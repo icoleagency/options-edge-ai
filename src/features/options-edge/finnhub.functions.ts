@@ -5,7 +5,7 @@ import type { EarningsData, NewsItem } from "./types";
 const symbolSchema = z.object({ symbol: z.string().regex(/^[A-Z.]{1,10}$/) });
 const day = (offset: number) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 
-export type LiveNewsItem = NewsItem & { sentiment: number };
+export type LiveNewsItem = NewsItem & { sentiment: number; publishedAt: number };
 export type NewsResult =
   | { status: "ok"; items: LiveNewsItem[]; sentiment: number | null }
   | { status: "disconnected"; items: []; sentiment: null; message: string };
@@ -56,7 +56,7 @@ export const getCompanyNews = createServerFn({ method: "GET" })
       if (!res.ok) { console.error("Finnhub news failed", res.status); return { status: "disconnected", items: [], sentiment: null, message: `Finnhub returned ${res.status}` }; }
       const json = (await res.json()) as { id: number; headline: string; source: string; datetime: number; summary: string; url: string; category: string }[];
       const items = (Array.isArray(json) ? json : []).filter((a) => a.headline).sort((a, b) => b.datetime - a.datetime).slice(0, 6).map((a): LiveNewsItem => ({
-        id: String(a.id), symbol: data.symbol, headline: a.headline, source: a.source, timestamp: relative(a.datetime),
+        id: String(a.id), symbol: data.symbol, headline: a.headline, source: a.source, timestamp: relative(a.datetime), publishedAt: a.datetime * 1000,
         summary: a.summary || "No summary provided by the source.", url: a.url, ...classify(a.headline, a.category),
       }));
       const sentiment = items.length ? items.reduce((s, i) => s + i.sentiment, 0) / items.length : null;

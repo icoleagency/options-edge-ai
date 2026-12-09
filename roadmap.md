@@ -1,5 +1,10 @@
 # Options Edge AI roadmap
 
+- [x] Add reusable timestamp-gated Bull vs Bear evidence scoring and explanations
+- [x] Integrate comparison on dashboard and universal ticker analyzer workspace
+- [x] Add provider-ready options comparison with up to three real contracts per side; show unavailable until a real options source is connected
+- [x] Verify scoring rules and desktop/mobile comparison interactions
+
 - [x] Establish terminal design system and application shell
 - [x] Add persistent centralized ticker/watchlist state
 - [x] Build synchronized dashboard panels with labeled sample data

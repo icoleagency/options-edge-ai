@@ -13,6 +13,7 @@ import { useDashboard } from "./dashboard-context";
 import { Change, DataState, Panel, SampleBadge, StatusDot, Why } from "./ui";
 import { AITradeSetupPanel } from "./trade-setup-panel";
 import { TradingViewChart } from "./tradingview-chart";
+import { BullBearPanel } from "./bull-bear-panel";
 
 export function MarketOverviewStrip() {
   const { preferences } = useDashboard();
@@ -75,5 +76,5 @@ export function AITradeAnalyzerPanel({ full = false }: { full?: boolean }) {
 
 export function Dashboard() {
   const { preferences } = useDashboard();
-  return <div><MarketOverviewStrip /><div className="p-3 md:p-4"><div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Workspace 01</p><h1 className="mt-1 text-xl font-semibold">Trading Dashboard</h1></div><div className="hidden items-center gap-2 text-[10px] text-muted-foreground sm:flex"><BellRing className="size-3" />Sample intelligence · prototype only</div></div><div className="grid min-w-0 gap-3 xl:grid-cols-[220px_minmax(0,1fr)_300px]"><div className="xl:col-start-1 xl:row-span-2 xl:row-start-1"><WatchlistPanel /></div><div className="xl:col-start-2 xl:row-start-1"><TradingViewChartPanel /></div>{preferences.visiblePanels.news && <div className="xl:col-start-3 xl:row-span-2 xl:row-start-1"><MarketNewsPanel /></div>}{preferences.visiblePanels.earnings && <div className="xl:col-start-2 xl:row-start-2"><EarningsMonitorPanel /></div>}{preferences.visiblePanels.analyzer && <div className="xl:col-span-3"><AITradeAnalyzerPanel /></div>}</div></div></div>;
+  return <div><MarketOverviewStrip /><div className="p-3 md:p-4"><div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Workspace 01</p><h1 className="mt-1 text-xl font-semibold">Trading Dashboard</h1></div><div className="hidden items-center gap-2 text-[10px] text-muted-foreground sm:flex"><BellRing className="size-3" />Sample intelligence · prototype only</div></div><div className="grid min-w-0 gap-3 xl:grid-cols-[220px_minmax(0,1fr)_300px]"><div className="xl:col-start-1 xl:row-span-2 xl:row-start-1"><WatchlistPanel /></div><div className="xl:col-start-2 xl:row-start-1"><TradingViewChartPanel /></div>{preferences.visiblePanels.news && <div className="xl:col-start-3 xl:row-span-2 xl:row-start-1"><MarketNewsPanel /></div>}{preferences.visiblePanels.earnings && <div className="xl:col-start-2 xl:row-start-2"><EarningsMonitorPanel /></div>}<div className="xl:col-span-3"><BullBearPanel /></div>{preferences.visiblePanels.analyzer && <div className="xl:col-span-3"><AITradeAnalyzerPanel /></div>}</div></div></div>;
 }

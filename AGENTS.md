@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep Bull vs Bear scoring in a pure, timestamp-gated module separate from the existing recommendation engine, so comparison rules cannot change existing trade setups.
+- Reuse the existing ticker-scoped query caches for comparison data; options comparison accepts only timestamped provider contracts and remains unavailable without a real source.
